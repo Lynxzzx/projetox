@@ -11,8 +11,10 @@ import {
 } from "@/lib/checkout-validation";
 import { createPixCharge } from "@/lib/misticpay";
 import {
+  generatePublicId,
   generateTrackingCode,
   getAuthenticatedCustomer,
+  getNextOrderSeq,
 } from "@/lib/customer-auth";
 import { formatOrderNumber, isValidCPF } from "@/lib/format";
 
@@ -44,10 +46,14 @@ export async function POST(request: Request) {
     const { data: addr } = addrResult;
     const { data: priced } = itemsResult;
     const customer = await getAuthenticatedCustomer();
+    const orderSeq = await getNextOrderSeq();
+    const publicId = generatePublicId();
     const trackingCode = generateTrackingCode();
 
     const order = await prisma.order.create({
       data: {
+        orderSeq,
+        publicId,
         trackingCode,
         ...(customer ? { userId: customer.id } : {}),
         customerName: addr.customerName,
@@ -90,7 +96,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const orderNumber = formatOrderNumber(order.id);
+    const orderNumber = formatOrderNumber(order.orderSeq);
     const txId = `adega011_${order.publicId}`;
 
     let charge;

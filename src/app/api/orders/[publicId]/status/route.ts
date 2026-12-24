@@ -36,7 +36,7 @@ export async function GET(
 
     return NextResponse.json({
       publicId: order.publicId,
-      orderNumber: formatOrderNumber(order.id),
+      orderNumber: formatOrderNumber(order.orderSeq),
       trackingCode: resolveTrackingCode(order),
       customerName: order.customerName,
       neighborhood: order.neighborhood,

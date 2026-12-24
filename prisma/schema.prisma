@@ -3,12 +3,17 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
+model Counter {
+  id  String @id @map("_id")
+  seq Int    @default(0)
+}
+
 model User {
-  id           String   @id @default(cuid())
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
   name         String
   email        String   @unique
   whatsapp     String
@@ -28,10 +33,11 @@ model User {
 }
 
 model Order {
-  id               Int         @id @default(autoincrement())
-  publicId         String      @unique @default(cuid())
-  trackingCode     String?     @unique
-  userId           String?
+  id               String      @id @default(auto()) @map("_id") @db.ObjectId
+  orderSeq         Int         @unique
+  publicId         String      @unique
+  trackingCode     String      @unique
+  userId           String?     @db.ObjectId
   user             User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
   customerName     String
   customerWhatsapp String
@@ -50,7 +56,7 @@ model Order {
   paymentMethod    String      // "PIX" | "CREDIT_CARD"
   paymentStatus    String      @default("PENDING") // "PENDING" | "PAID" | "FAILED" | "REFUNDED"
   orderStatus      String      @default("AWAITING_PAYMENT") // "AWAITING_PAYMENT" | "PAID" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED"
-  misticPayTxId    String?     @unique
+  misticPayTxId    String?
   pixCopyPaste     String?
   pixQrCodeBase64  String?
   cardLast4        String?
@@ -61,11 +67,14 @@ model Order {
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
   items            OrderItem[]
+
+  @@index([misticPayTxId])
+  @@index([userId, createdAt])
 }
 
 model OrderItem {
-  id              String  @id @default(cuid())
-  orderId         Int
+  id              String  @id @default(auto()) @map("_id") @db.ObjectId
+  orderId         String  @db.ObjectId
   order           Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   productId       String
   productName     String

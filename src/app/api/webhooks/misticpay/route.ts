@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         received: true,
         matched: true,
-        orderNumber: updated ? formatOrderNumber(updated.id) : undefined,
+        orderNumber: updated ? formatOrderNumber(updated.orderSeq) : undefined,
         paymentStatus: updated?.paymentStatus,
         notifiedAt: updated?.notifiedAt,
       });

@@ -46,7 +46,7 @@ interface AccountOrderItem {
 }
 
 interface AccountOrder {
-  id: number;
+  id: string;
   publicId: string;
   orderNumber: string;
   trackingCode: string;

@@ -23,8 +23,8 @@ export async function PATCH(
 
   try {
     const { id } = await context.params;
-    const orderId = Number(id);
-    if (!Number.isInteger(orderId) || orderId <= 0) {
+    const orderId = (id || "").trim();
+    if (!/^[a-f\d]{24}$/i.test(orderId)) {
       return NextResponse.json({ error: "ID de pedido inválido." }, { status: 400 });
     }
 
@@ -47,7 +47,7 @@ export async function PATCH(
     return NextResponse.json({
       order: {
         ...updated,
-        orderNumber: formatOrderNumber(updated.id),
+        orderNumber: formatOrderNumber(updated.orderSeq),
       },
     });
   } catch (err) {

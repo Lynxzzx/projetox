@@ -15,8 +15,8 @@ export async function POST(
 
   try {
     const { id } = await context.params;
-    const orderId = Number(id);
-    if (!Number.isInteger(orderId) || orderId <= 0) {
+    const orderId = (id || "").trim();
+    if (!/^[a-f\d]{24}$/i.test(orderId)) {
       return NextResponse.json({ error: "ID de pedido inválido." }, { status: 400 });
     }
 

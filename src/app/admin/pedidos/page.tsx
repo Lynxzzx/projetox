@@ -44,7 +44,7 @@ interface AdminOrderItem {
 }
 
 interface AdminOrder {
-  id: number;
+  id: string;
   publicId: string;
   orderNumber: string;
   trackingCode?: string;
@@ -137,9 +137,9 @@ export default function AdminPedidosPage() {
   const [summary, setSummary] = useState<AdminSummary | null>(null);
   const [filter, setFilter] = useState<string>("ACTIVE");
   const [refreshing, setRefreshing] = useState(false);
-  const [copiedId, setCopiedId] = useState<number | null>(null);
-  const [copiedTrackId, setCopiedTrackId] = useState<number | null>(null);
-  const [busyOrderId, setBusyOrderId] = useState<number | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedTrackId, setCopiedTrackId] = useState<string | null>(null);
+  const [busyOrderId, setBusyOrderId] = useState<string | null>(null);
 
   const fetchOrders = useCallback(async (manual = false) => {
     if (manual) setRefreshing(true);
@@ -211,7 +211,7 @@ export default function AdminPedidosPage() {
     setOrders([]);
   };
 
-  const handleUpdateStatus = async (orderId: number, status: string) => {
+  const handleUpdateStatus = async (orderId: string, status: string) => {
     setBusyOrderId(orderId);
     try {
       const res = await fetch(`/api/admin/orders/${orderId}/status`, {
@@ -227,7 +227,7 @@ export default function AdminPedidosPage() {
     }
   };
 
-  const handleResendAlert = async (orderId: number) => {
+  const handleResendAlert = async (orderId: string) => {
     setBusyOrderId(orderId);
     try {
       await fetch(`/api/admin/orders/${orderId}/notify`, { method: "POST" });

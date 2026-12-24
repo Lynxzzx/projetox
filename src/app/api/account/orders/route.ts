@@ -24,7 +24,7 @@ export async function GET() {
       orders: orders.map((order) => ({
         id: order.id,
         publicId: order.publicId,
-        orderNumber: formatOrderNumber(order.id),
+        orderNumber: formatOrderNumber(order.orderSeq),
         trackingCode: resolveTrackingCode(order),
         street: order.street,
         number: order.number,

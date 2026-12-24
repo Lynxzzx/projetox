@@ -37,7 +37,7 @@ export async function GET() {
     return NextResponse.json({
       orders: orders.map((order) => ({
         ...order,
-        orderNumber: formatOrderNumber(order.id),
+        orderNumber: formatOrderNumber(order.orderSeq),
         trackingCode: resolveTrackingCode(order),
       })),
       summary,

@@ -23,14 +23,16 @@ export async function GET(
 
     // Match fallback format ADG-1001 as well
     const legacyMatch = /^ADG-(\d{4,})$/.exec(upper);
-    const legacyOrderId = legacyMatch ? Number(legacyMatch[1]) - 1000 : null;
+    const legacyOrderSeq = legacyMatch ? Number(legacyMatch[1]) - 1000 : null;
 
     let order = await prisma.order.findFirst({
       where: {
         OR: [
           { trackingCode: upper },
           { publicId: cleaned },
-          ...(legacyOrderId && legacyOrderId > 0 ? [{ id: legacyOrderId }] : []),
+          ...(legacyOrderSeq && legacyOrderSeq > 0
+            ? [{ orderSeq: legacyOrderSeq }]
+            : []),
         ],
       },
       include: { items: true },
@@ -60,7 +62,7 @@ export async function GET(
 
     return NextResponse.json({
       publicId: order.publicId,
-      orderNumber: formatOrderNumber(order.id),
+      orderNumber: formatOrderNumber(order.orderSeq),
       trackingCode: resolveTrackingCode(order),
       customerFirstName: firstName,
       neighborhood: order.neighborhood,

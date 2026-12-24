@@ -6,7 +6,7 @@ import { notifyNewPaidOrder } from "./notifications";
  * exactly once (unless forceNotify is true).
  */
 export async function markOrderPaidAndNotify(
-  orderId: number,
+  orderId: string,
   options?: { forceNotify?: boolean; cardBrand?: string; cardLast4?: string }
 ) {
   const existing = await prisma.order.findUnique({

@@ -151,6 +151,19 @@ export function clearCustomerSessionCookie(response: NextResponse) {
   response.cookies.delete(CUSTOMER_COOKIE_NAME);
 }
 
+export function generatePublicId(): string {
+  return crypto.randomBytes(12).toString("hex");
+}
+
+export async function getNextOrderSeq(): Promise<number> {
+  const counter = await prisma.counter.upsert({
+    where: { id: "orders" },
+    update: { seq: { increment: 1 } },
+    create: { id: "orders", seq: 1 },
+  });
+  return counter.seq;
+}
+
 export function generateTrackingCode(): string {
   const bytes = crypto.randomBytes(8);
   let chars = "";
@@ -161,8 +174,8 @@ export function generateTrackingCode(): string {
 }
 
 export function resolveTrackingCode(order: {
-  id: number;
+  orderSeq: number;
   trackingCode?: string | null;
 }): string {
-  return order.trackingCode || `ADG-${1000 + order.id}`;
+  return order.trackingCode || `ADG-${1000 + order.orderSeq}`;
 }

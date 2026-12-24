@@ -29,7 +29,7 @@ function parseAddons(addonsJson: string | null): ParsedAddon[] {
 }
 
 export function formatOrderAlertMessage(order: OrderWithItems): string {
-  const orderNumber = formatOrderNumber(order.id);
+  const orderNumber = formatOrderNumber(order.orderSeq);
   const dateTime = formatSPDateTime(order.paidAt ?? order.createdAt);
   const fullAddress = buildFullAddressString(order);
   const mapsLink = buildGoogleMapsLink(fullAddress);
@@ -202,7 +202,7 @@ async function sendGenericWebhook(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       event: "order.paid",
-      orderNumber: formatOrderNumber(order.id),
+      orderNumber: formatOrderNumber(order.orderSeq),
       publicId: order.publicId,
       totalCents: order.totalCents,
       paymentMethod: order.paymentMethod,
