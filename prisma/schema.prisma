@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  whatsapp     String
+  passwordHash String
+  cpf          String?
+  cep          String?
+  street       String?
+  number       String?
+  complement   String?
+  neighborhood String?
+  city         String?
+  state        String?
+  reference    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+}
+
+model Order {
+  id               Int         @id @default(autoincrement())
+  publicId         String      @unique @default(cuid())
+  trackingCode     String?     @unique
+  userId           String?
+  user             User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName     String
+  customerWhatsapp String
+  customerCpf      String?
+  cep              String
+  street           String
+  number           String
+  complement       String?
+  neighborhood     String
+  city             String
+  state            String
+  reference        String?
+  subtotalCents    Int
+  deliveryFeeCents Int         @default(0)
+  totalCents       Int
+  paymentMethod    String      // "PIX" | "CREDIT_CARD"
+  paymentStatus    String      @default("PENDING") // "PENDING" | "PAID" | "FAILED" | "REFUNDED"
+  orderStatus      String      @default("AWAITING_PAYMENT") // "AWAITING_PAYMENT" | "PAID" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED"
+  misticPayTxId    String?     @unique
+  pixCopyPaste     String?
+  pixQrCodeBase64  String?
+  cardLast4        String?
+  cardBrand        String?
+  paidAt           DateTime?
+  notifiedAt       DateTime?
+  notificationLog  String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  items            OrderItem[]
+}
+
+model OrderItem {
+  id              String  @id @default(cuid())
+  orderId         Int
+  order           Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String
+  productName     String
+  category        String
+  quantity        Int
+  unitPriceCents  Int
+  totalPriceCents Int
+  flavorVariant   String?
+  energyDrink     String?
+  iceFlavor       String?
+  addonsJson      String?
+  notes           String?
+}

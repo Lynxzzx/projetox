@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#EAB308" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#g)"/>
+  <rect x="82" y="48" width="76" height="146" rx="14" fill="#18181B" stroke="#FACC15" stroke-width="4"/>
+  <rect x="86" y="44" width="68" height="10" rx="4" fill="#A1A1AA"/>
+  <path d="M126 76 L98 126 L120 126 L112 168 L142 114 L120 114 Z" fill="#FACC15"/>
+  <text x="120" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#FACC15" letter-spacing="1.2">ENERGÉTICO</text>
+</svg>

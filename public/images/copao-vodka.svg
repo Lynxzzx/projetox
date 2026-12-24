@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </radialGradient>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#g)"/>
+  <path d="M142 36 L124 102" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="78,74 162,74 148,196 92,196" fill="#0D0D0F" stroke="#7DD3FC" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="84,108 156,108 144,190 96,190" fill="url(#liq)"/>
+  <rect x="94" y="118" width="24" height="22" rx="5" transform="rotate(-12 106 129)" fill="#E0F2FE" opacity="0.9"/>
+  <rect x="122" y="132" width="22" height="20" rx="5" transform="rotate(14 133 142)" fill="#FFFFFF" opacity="0.82"/>
+  <rect x="104" y="156" width="20" height="18" rx="4" transform="rotate(6 114 165)" fill="#BAE6FD" opacity="0.72"/>
+  <ellipse cx="120" cy="74" rx="42" ry="8" fill="#27272A" stroke="#7DD3FC" stroke-width="3"/>
+  <text x="120" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#7DD3FC" letter-spacing="1.2">VODKA &amp; SPECIAL</text>
+</svg>

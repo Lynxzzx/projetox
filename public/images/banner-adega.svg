@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="50%" stop-color="#141115"/>
+      <stop offset="100%" stop-color="#0D0D0F"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="78%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="greenGlow" cx="18%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="45%" stop-color="#D97706"/>
+      <stop offset="80%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#goldGlow)"/>
+  <rect width="1200" height="420" fill="url(#greenGlow)"/>
+  <!-- Subtle skyline silhouettes (São Paulo night vibe) -->
+  <g fill="#18181B" opacity="0.85">
+    <rect x="40" y="250" width="54" height="170"/>
+    <rect x="102" y="210" width="42" height="210"/>
+    <rect x="150" y="270" width="70" height="150"/>
+    <rect x="230" y="225" width="48" height="195"/>
+    <rect x="290" y="285" width="84" height="135"/>
+    <rect x="386" y="240" width="60" height="180"/>
+    <rect x="460" y="268" width="90" height="152"/>
+    <rect x="562" y="200" width="46" height="220"/>
+    <rect x="620" y="255" width="78" height="165"/>
+    <rect x="710" y="232" width="58" height="188"/>
+    <rect x="1030" y="228" width="66" height="192"/>
+    <rect x="1108" y="195" width="58" height="225"/>
+  </g>
+  <!-- Diagonal neon light lines -->
+  <path d="M0 320 L1200 180" stroke="#FACC15" stroke-opacity="0.08" stroke-width="2"/>
+  <path d="M0 355 L1200 220" stroke="#22C55E" stroke-opacity="0.10" stroke-width="1.5"/>
+  <!-- Stylized Copão & Bottle illustration on right -->
+  <g transform="translate(830, 56)">
+    <!-- Glow ring -->
+    <circle cx="130" cy="170" r="148" fill="#FACC15" opacity="0.06"/>
+    <circle cx="130" cy="170" r="118" fill="none" stroke="#FACC15" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <!-- Tall Copão 700ml -->
+    <polygon points="78,96 184,96 164,300 98,300" fill="#18181B" stroke="#FACC15" stroke-width="3"/>
+    <polygon points="86,144 176,144 161,294 101,294" fill="url(#bottleGrad)" opacity="0.88"/>
+    <!-- Ice cubes -->
+    <rect x="102" y="156" width="28" height="26" rx="6" transform="rotate(-12 116 169)" fill="#FEF08A" opacity="0.85"/>
+    <rect x="134" y="168" width="26" height="24" rx="6" transform="rotate(14 147 180)" fill="#FFFFFF" opacity="0.72"/>
+    <rect x="112" y="196" width="24" height="22" rx="5" transform="rotate(8 124 207)" fill="#86EFAC" opacity="0.58"/>
+    <!-- Straw -->
+    <path d="M150 42 L134 150" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/>
+    <!-- Rim -->
+    <ellipse cx="131" cy="96" rx="53" ry="10" fill="#27272A" stroke="#FACC15" stroke-width="2.5"/>
+    <!-- Floating sparkles -->
+    <circle cx="52" cy="128" r="4" fill="#FACC15"/>
+    <circle cx="204" cy="92" r="5" fill="#22C55E"/>
+    <circle cx="218" cy="212" r="3.5" fill="#FACC15" opacity="0.8"/>
+    <circle cx="62" cy="240" r="3" fill="#22C55E" opacity="0.8"/>
+  </g>
+  <!-- Bottom fade to page background -->
+  <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0D0D0F" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#0D0D0F" stop-opacity="0.96"/>
+  </linearGradient>
+  <rect x="0" y="290" width="1200" height="130" fill="url(#fadeBottom)"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#g)"/>
+  <rect x="66" y="72" width="52" height="52" rx="12" transform="rotate(-14 92 98)" fill="#67E8F9" opacity="0.88" stroke="#E0F2FE" stroke-width="2.5"/>
+  <rect x="116" y="92" width="54" height="54" rx="12" transform="rotate(12 143 119)" fill="#F9A8D4" opacity="0.88" stroke="#FCE7F3" stroke-width="2.5"/>
+  <rect x="86" y="130" width="50" height="50" rx="12" transform="rotate(4 111 155)" fill="#86EFAC" opacity="0.88" stroke="#DCFCE7" stroke-width="2.5"/>
+  <text x="120" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#E9D5FF" letter-spacing="1.2">GELO DE SABOR</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="60%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#0D0D0F" stroke="url(#ring)" stroke-width="6"/>
+  <circle cx="100" cy="100" r="82" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <!-- Stylized Copão icon -->
+  <polygon points="72,56 128,56 118,136 82,136" fill="#0D0D0F" stroke="#FACC15" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="76,82 124,82 115,132 85,132" fill="url(#drink)" opacity="0.95"/>
+  <rect x="85" y="88" width="14" height="14" rx="3" transform="rotate(-12 92 95)" fill="#FEF9C3" opacity="0.9"/>
+  <rect x="103" y="96" width="12" height="12" rx="3" transform="rotate(14 109 102)" fill="#FFFFFF" opacity="0.8"/>
+  <path d="M114 34 L103 82" stroke="#22C55E" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- 011 badge -->
+  <rect x="64" y="142" width="72" height="24" rx="12" fill="#FACC15"/>
+  <text x="100" y="159" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="14" fill="#0D0D0F" letter-spacing="1.5">011 SP</text>
+</svg>
