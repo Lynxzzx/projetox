@@ -9,6 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 
 export interface CartAddon {
   id: string;
@@ -141,6 +142,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       input.energyLabel,
       input.iceLabel,
     ].filter(Boolean);
+
+    trackMetaEvent("AddToCart", {
+      content_name: input.productName,
+      content_ids: [input.productId],
+      content_type: "product",
+      value: Number(((input.unitPriceCents * input.quantity) / 100).toFixed(2)),
+      currency: "BRL",
+      num_items: input.quantity,
+    });
 
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToast({

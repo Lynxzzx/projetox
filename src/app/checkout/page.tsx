@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import {
   detectCardBrand,
   digitsOnly,
@@ -102,6 +103,19 @@ export default function CheckoutPage() {
   const [cardCvv, setCardCvv] = useState("");
   const [cardCpf, setCardCpf] = useState("");
   const [installments, setInstallments] = useState(1);
+  const hasTrackedCheckoutRef = useRef(false);
+
+  useEffect(() => {
+    if (!isHydrated || items.length === 0 || hasTrackedCheckoutRef.current) return;
+    hasTrackedCheckoutRef.current = true;
+    trackMetaEvent("InitiateCheckout", {
+      content_ids: items.map((i) => i.productId),
+      content_type: "product",
+      num_items: items.reduce((sum, i) => sum + i.quantity, 0),
+      value: Number((subtotalCents / 100).toFixed(2)),
+      currency: "BRL",
+    });
+  }, [isHydrated, items, subtotalCents]);
 
   // Auto-prefill checkout fields when user is logged in
   useEffect(() => {
@@ -295,6 +309,11 @@ export default function CheckoutPage() {
       }
 
       setPixCharge(data);
+      trackMetaEvent("AddPaymentInfo", {
+        value: Number((subtotalCents / 100).toFixed(2)),
+        currency: "BRL",
+        content_type: "product",
+      });
     } catch {
       setError("Erro de conexão ao gerar o Pix. Tente novamente.");
     } finally {
@@ -387,6 +406,11 @@ export default function CheckoutPage() {
         return;
       }
 
+      trackMetaEvent("AddPaymentInfo", {
+        value: Number((subtotalCents / 100).toFixed(2)),
+        currency: "BRL",
+        content_type: "product",
+      });
       clearCart();
       router.replace(`/pedido/${data.publicId}`);
     } catch {

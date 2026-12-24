@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { STORE_INFO } from "@/data/catalog";
 import { buildWhatsAppLink, formatBRL, formatSPDateTime } from "@/lib/format";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 
 interface OrderStatusData {
   publicId: string;
@@ -83,6 +84,7 @@ function OrderTrackingContent() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const hasTrackedPurchaseRef = useRef(false);
 
   const handleCopyCode = async () => {
     if (!order?.trackingCode) return;
@@ -127,6 +129,34 @@ function OrderTrackingContent() {
       clearInterval(interval);
     };
   }, [publicId]);
+
+  useEffect(() => {
+    if (!order || order.paymentStatus !== "PAID" || hasTrackedPurchaseRef.current) {
+      return;
+    }
+    const storageKey = "veluxa_meta_purchase_" + order.publicId;
+    try {
+      if (window.sessionStorage.getItem(storageKey)) {
+        hasTrackedPurchaseRef.current = true;
+        return;
+      }
+      hasTrackedPurchaseRef.current = true;
+      window.sessionStorage.setItem(storageKey, "1");
+    } catch {
+      hasTrackedPurchaseRef.current = true;
+    }
+    trackMetaEvent(
+      "Purchase",
+      {
+        value: Number((order.totalCents / 100).toFixed(2)),
+        currency: "BRL",
+        content_ids: order.items.map((i) => i.productName),
+        content_type: "product",
+        num_items: order.items.reduce((sum, i) => sum + i.quantity, 0),
+      },
+      { eventID: order.publicId }
+    );
+  }, [order]);
 
   if (loading) {
     return (
