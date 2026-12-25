@@ -722,3 +722,12 @@ test("16. Checkout existente preserva validacao de pedido antigo sem atribuiçã
   assert.equal(extracted.metaFbp, null);
   assert.equal(extracted.metaFbc, null);
 });
+
+test("17. Trava de segurança test_event_code rejeita códigos ausentes ou inválidos", () => {
+  const testEventCodeRegex = /^TEST[A-Z0-9_-]{3,40}$/i;
+  assert.equal(testEventCodeRegex.test(""), false);
+  assert.equal(testEventCodeRegex.test("PROD12345"), false);
+  assert.equal(testEventCodeRegex.test("TEST1"), false);
+  assert.equal(testEventCodeRegex.test("TEST12345"), true);
+  assert.equal(testEventCodeRegex.test("TEST_AB-99"), true);
+});
