@@ -17,12 +17,18 @@ import {
   getNextOrderSeq,
 } from "@/lib/customer-auth";
 import { formatOrderNumber, isValidCPF } from "@/lib/format";
+import {
+  extractCheckoutAttribution,
+  type CheckoutAttributionInput,
+} from "@/lib/meta-attribution-server";
+import { buildPurchaseEventId } from "@/lib/meta-capi";
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
       address?: Partial<CheckoutAddressInput>;
       items?: IncomingCartItemPayload[];
+      attribution?: Partial<CheckoutAttributionInput>;
     };
 
     const addrResult = validateCheckoutAddress(body.address ?? {});
@@ -49,6 +55,7 @@ export async function POST(request: Request) {
     const orderSeq = await getNextOrderSeq();
     const publicId = generatePublicId();
     const trackingCode = generateTrackingCode();
+    const attribution = extractCheckoutAttribution(request, body.attribution);
 
     const order = await prisma.order.create({
       data: {
@@ -73,6 +80,19 @@ export async function POST(request: Request) {
         paymentMethod: "PIX",
         paymentStatus: "PENDING",
         orderStatus: "AWAITING_PAYMENT",
+        marketingConsent: attribution.marketingConsent,
+        metaFbp: attribution.metaFbp,
+        metaFbc: attribution.metaFbc,
+        metaFbclid: attribution.metaFbclid,
+        utmSource: attribution.utmSource,
+        utmMedium: attribution.utmMedium,
+        utmCampaign: attribution.utmCampaign,
+        utmContent: attribution.utmContent,
+        utmTerm: attribution.utmTerm,
+        metaEventSourceUrl: attribution.metaEventSourceUrl,
+        metaClientIp: attribution.metaClientIp,
+        metaClientUserAgent: attribution.metaClientUserAgent,
+        metaPurchaseEventId: buildPurchaseEventId(publicId),
         items: {
           create: priced.items,
         },

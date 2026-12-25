@@ -5,9 +5,13 @@ import { markOrderPaidAndNotify } from "@/lib/order-lifecycle";
 import { formatOrderNumber } from "@/lib/format";
 
 export async function POST(request: Request) {
-  if (!isDemoMode()) {
+  if (
+    process.env.VERCEL_ENV === "production" ||
+    process.env.NODE_ENV === "production" ||
+    !isDemoMode()
+  ) {
     return NextResponse.json(
-      { error: "Simulação disponível apenas em modo demonstração." },
+      { error: "Simulação desativada em produção." },
       { status: 403 }
     );
   }

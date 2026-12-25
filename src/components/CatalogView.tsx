@@ -22,6 +22,7 @@ import {
 } from "@/data/catalog";
 import { formatBRL } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
+import { openPrivacyPreferences } from "@/lib/consent";
 import { DrinkImage } from "./DrinkImage";
 import { ProductModal } from "./ProductModal";
 
@@ -486,8 +487,25 @@ export function CatalogView({ search, onSearchChange }: CatalogViewProps) {
         </div>
 
         <div className="border-t border-[#23232A] px-4 py-4 text-center text-[11px] text-zinc-500">
-          Venda de bebidas alcoólicas proibida para menores de 18 anos. Aprecie com moderação.
-          Se beber, não dirija.
+          <p>
+            Venda de bebidas alcoólicas proibida para menores de 18 anos. Aprecie com
+            moderação. Se beber, não dirija.
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/privacidade"
+              className="underline underline-offset-4 transition hover:text-zinc-300"
+            >
+              Política de Privacidade
+            </Link>
+            <button
+              type="button"
+              onClick={openPrivacyPreferences}
+              className="underline underline-offset-4 transition hover:text-zinc-300"
+            >
+              Preferências de cookies
+            </button>
+          </div>
         </div>
       </footer>
 

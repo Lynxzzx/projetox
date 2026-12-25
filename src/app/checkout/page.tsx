@@ -24,6 +24,7 @@ import {
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { trackMetaEvent } from "@/lib/meta-pixel";
+import { getCheckoutAttributionPayload } from "@/lib/meta-attribution";
 import {
   detectCardBrand,
   digitsOnly,
@@ -111,6 +112,11 @@ export default function CheckoutPage() {
     trackMetaEvent("InitiateCheckout", {
       content_ids: items.map((i) => i.productId),
       content_type: "product",
+      contents: items.map((i) => ({
+        id: i.productId,
+        quantity: i.quantity,
+        item_price: Number((i.unitPriceCents / 100).toFixed(2)),
+      })),
       num_items: items.reduce((sum, i) => sum + i.quantity, 0),
       value: Number((subtotalCents / 100).toFixed(2)),
       currency: "BRL",
@@ -299,6 +305,7 @@ export default function CheckoutPage() {
             customerCpf: digitsOnly(pixCpf),
           },
           items: buildApiItems(),
+          attribution: getCheckoutAttributionPayload(),
         }),
       });
 
@@ -310,6 +317,13 @@ export default function CheckoutPage() {
 
       setPixCharge(data);
       trackMetaEvent("AddPaymentInfo", {
+        content_ids: items.map((i) => i.productId),
+        contents: items.map((i) => ({
+          id: i.productId,
+          quantity: i.quantity,
+          item_price: Number((i.unitPriceCents / 100).toFixed(2)),
+        })),
+        num_items: items.reduce((sum, i) => sum + i.quantity, 0),
         value: Number((subtotalCents / 100).toFixed(2)),
         currency: "BRL",
         content_type: "product",
@@ -397,6 +411,7 @@ export default function CheckoutPage() {
             cpf: cardCpf,
             installments,
           },
+          attribution: getCheckoutAttributionPayload(),
         }),
       });
 
@@ -407,6 +422,13 @@ export default function CheckoutPage() {
       }
 
       trackMetaEvent("AddPaymentInfo", {
+        content_ids: items.map((i) => i.productId),
+        contents: items.map((i) => ({
+          id: i.productId,
+          quantity: i.quantity,
+          item_price: Number((i.unitPriceCents / 100).toFixed(2)),
+        })),
+        num_items: items.reduce((sum, i) => sum + i.quantity, 0),
         value: Number((subtotalCents / 100).toFixed(2)),
         currency: "BRL",
         content_type: "product",

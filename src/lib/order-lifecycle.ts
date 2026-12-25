@@ -1,9 +1,10 @@
 import { prisma } from "./prisma";
 import { notifyNewPaidOrder } from "./notifications";
+import { enqueueAndDispatchMetaPurchase } from "./meta-outbox";
 
 /**
- * Idempotently marks an order as PAID and dispatches post-sale notifications
- * exactly once (unless forceNotify is true).
+ * Idempotently marks an order as PAID, dispatches post-sale notifications,
+ * and enqueues/attempts the Meta CAPI Purchase event (never blocking payment confirmation).
  */
 export async function markOrderPaidAndNotify(
   orderId: string,
@@ -11,7 +12,7 @@ export async function markOrderPaidAndNotify(
 ) {
   const existing = await prisma.order.findUnique({
     where: { id: orderId },
-    include: { items: true },
+    include: { items: true, user: { select: { email: true } } },
   });
 
   if (!existing) {
@@ -35,7 +36,7 @@ export async function markOrderPaidAndNotify(
         ...(options?.cardBrand ? { cardBrand: options.cardBrand } : {}),
         ...(options?.cardLast4 ? { cardLast4: options.cardLast4 } : {}),
       },
-      include: { items: true },
+      include: { items: true, user: { select: { email: true } } },
     });
   }
 
@@ -47,8 +48,24 @@ export async function markOrderPaidAndNotify(
         notifiedAt: new Date(),
         notificationLog: summary,
       },
-      include: { items: true },
+      include: { items: true, user: { select: { email: true } } },
     });
+  }
+
+  // Trigger Meta CAPI Purchase asynchronously-safe; Meta outages never block payment or notifications.
+  if (
+    updated.paymentStatus === "PAID" &&
+    updated.marketingConsent === true &&
+    !updated.metaPurchaseSentAt
+  ) {
+    try {
+      await enqueueAndDispatchMetaPurchase(updated);
+    } catch (err) {
+      console.error("[order-lifecycle] meta_outbox_error", {
+        orderPublicId: updated.publicId,
+        error: err instanceof Error ? err.name : "UNKNOWN",
+      });
+    }
   }
 
   return updated;

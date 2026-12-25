@@ -143,10 +143,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       input.iceLabel,
     ].filter(Boolean);
 
+    const itemPrice = Number((input.unitPriceCents / 100).toFixed(2));
     trackMetaEvent("AddToCart", {
       content_name: input.productName,
+      content_category: input.category,
       content_ids: [input.productId],
       content_type: "product",
+      contents: [
+        { id: input.productId, quantity: input.quantity, item_price: itemPrice },
+      ],
       value: Number(((input.unitPriceCents * input.quantity) / 100).toFixed(2)),
       currency: "BRL",
       num_items: input.quantity,

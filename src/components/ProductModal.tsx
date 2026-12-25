@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Minus, Plus, X } from "lucide-react";
 import {
   ADDON_OPTIONS,
@@ -10,6 +10,7 @@ import {
 } from "@/data/catalog";
 import { formatBRL } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { DrinkImage } from "./DrinkImage";
 
 interface ProductModalProps {
@@ -27,6 +28,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   const [addonIds, setAddonIds] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const lastViewedProductIdRef = useRef<string | null>(null);
 
   const energyOptions = useMemo(
     () => (product ? getEnergyOptionsForProduct(product) : []),
@@ -34,7 +36,10 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   );
 
   useEffect(() => {
-    if (!product) return;
+    if (!product) {
+      lastViewedProductIdRef.current = null;
+      return;
+    }
     setVariantId(product.variants?.[0]?.id ?? null);
     const firstEnergy = getEnergyOptionsForProduct(product)[0] ?? null;
     setEnergyId(firstEnergy?.id ?? null);
@@ -43,6 +48,21 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     setAddonIds([]);
     setNotes("");
     setQuantity(1);
+
+    if (lastViewedProductIdRef.current !== product.id) {
+      lastViewedProductIdRef.current = product.id;
+      const itemPrice = Number((product.basePriceCents / 100).toFixed(2));
+      trackMetaEvent("ViewContent", {
+        content_ids: [product.id],
+        content_name: product.name,
+        content_category: product.category,
+        content_type: "product",
+        contents: [{ id: product.id, quantity: 1, item_price: itemPrice }],
+        value: itemPrice,
+        currency: "BRL",
+        num_items: 1,
+      });
+    }
   }, [product]);
 
   useEffect(() => {

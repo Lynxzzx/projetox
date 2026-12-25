@@ -4,6 +4,10 @@ import { checkPixTransaction, isDemoMode } from "@/lib/misticpay";
 import { markOrderPaidAndNotify } from "@/lib/order-lifecycle";
 import { resolveTrackingCode } from "@/lib/customer-auth";
 import { formatOrderNumber } from "@/lib/format";
+import { buildPurchaseEventId } from "@/lib/meta-capi";
+import { enqueueAndDispatchMetaPurchase } from "@/lib/meta-outbox";
+
+const BROWSER_PURCHASE_WINDOW_MS = 30 * 60 * 1000;
 
 export async function GET(
   _request: Request,
@@ -13,7 +17,7 @@ export async function GET(
     const { publicId } = await context.params;
     let order = await prisma.order.findUnique({
       where: { publicId },
-      include: { items: true },
+      include: { items: true, user: { select: { email: true } } },
     });
 
     if (!order) {
@@ -33,6 +37,23 @@ export async function GET(
         if (refreshed) order = refreshed;
       }
     }
+
+    // Opportunistic non-blocking recovery if an already-PAID order still has a due outbox event
+    if (
+      order.paymentStatus === "PAID" &&
+      order.marketingConsent === true &&
+      !order.metaPurchaseSentAt
+    ) {
+      void enqueueAndDispatchMetaPurchase(order).catch(() => {});
+    }
+
+    const canTrackBrowserPurchase = Boolean(
+      order.paymentStatus === "PAID" &&
+        order.marketingConsent === true &&
+        !order.metaBrowserPurchaseTrackedAt &&
+        order.paidAt &&
+        Date.now() - order.paidAt.getTime() <= BROWSER_PURCHASE_WINDOW_MS
+    );
 
     return NextResponse.json({
       publicId: order.publicId,
@@ -56,10 +77,16 @@ export async function GET(
       cardLast4: order.cardLast4,
       createdAt: order.createdAt,
       paidAt: order.paidAt,
+      marketingConsent: order.marketingConsent === true,
+      metaPurchaseEventId:
+        order.metaPurchaseEventId || buildPurchaseEventId(order.publicId),
+      canTrackBrowserPurchase,
       items: order.items.map((item) => ({
         id: item.id,
+        productId: item.productId,
         productName: item.productName,
         quantity: item.quantity,
+        unitPriceCents: item.unitPriceCents,
         totalPriceCents: item.totalPriceCents,
         flavorVariant: item.flavorVariant,
         energyDrink: item.energyDrink,

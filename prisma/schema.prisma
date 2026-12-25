@@ -60,17 +60,55 @@ model Order {
   misticPayTxId    String?
   pixCopyPaste     String?
   pixQrCodeBase64  String?
-  cardLast4        String?
-  cardBrand        String?
-  paidAt           DateTime?
-  notifiedAt       DateTime?
-  notificationLog  String?
-  createdAt        DateTime    @default(now())
-  updatedAt        DateTime    @updatedAt
-  items            OrderItem[]
+  cardLast4                    String?
+  cardBrand                    String?
+  paidAt                       DateTime?
+  notifiedAt                   DateTime?
+  notificationLog              String?
+  marketingConsent             Boolean?
+  metaFbp                      String?
+  metaFbc                      String?
+  metaFbclid                   String?
+  utmSource                    String?
+  utmMedium                    String?
+  utmCampaign                  String?
+  utmContent                   String?
+  utmTerm                      String?
+  metaEventSourceUrl           String?
+  metaClientIp                 String?
+  metaClientUserAgent          String?
+  metaPurchaseEventId          String?
+  metaPurchaseSentAt           DateTime?
+  metaBrowserPurchaseTrackedAt DateTime?
+  createdAt                    DateTime    @default(now())
+  updatedAt                    DateTime    @updatedAt
+  items                        OrderItem[]
 
   @@index([misticPayTxId])
   @@index([userId, createdAt])
+}
+
+model MetaConversionOutbox {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  eventId            String    @unique
+  orderId            String    @db.ObjectId
+  orderPublicId      String
+  eventName          String
+  status             String    @default("PENDING") // "PENDING" | "PROCESSING" | "SENT" | "FAILED" | "SKIPPED_NO_CONSENT"
+  attempts           Int       @default(0)
+  maxAttempts        Int       @default(8)
+  nextAttemptAt      DateTime  @default(now())
+  lockedAt           DateTime?
+  lockedBy           String?
+  lastError          String?
+  metaEventsReceived Int?
+  metaFbtraceId      String?
+  sentAt             DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@index([orderId])
 }
 
 model OrderItem {
